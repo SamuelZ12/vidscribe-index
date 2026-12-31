@@ -1,7 +1,7 @@
 """ask.py MODEL SET [--attempts N] [--limit N] [--transcript]: ask every Video-Index question, one JSON per answer."""
 import argparse,concurrent.futures as cf,json,random,re,time
 from pathlib import Path
-from openai import APIConnectionError,OpenAI
+from openai import APIConnectionError,InternalServerError,OpenAI
 a=argparse.ArgumentParser();a.add_argument('model');a.add_argument('set');a.add_argument('--attempts',type=int,default=3);a.add_argument('--only',type=int);a.add_argument('--limit',type=int);a.add_argument('--workers',type=int,default=4);a.add_argument('--transcript',action='store_true');a.add_argument('--audio',action='store_true');a.add_argument('--extra',default='{}');a.add_argument('--items',default='items.json')
 o=a.parse_args();extra=json.loads(o.extra)
 ROOT=Path.home()/'vi';out=ROOT/'runs'/o.set;out.mkdir(parents=True,exist_ok=True)
@@ -30,7 +30,7 @@ def one(job):
         x=c.chat.completions.create(model=o.model,messages=msg,seed=k,**{**extra})
         t=x.choices[0].message.content;an=parse(t,len(i['options']))
         r|=dict(status='ok' if an else 'no_answer',answer=an,text=t,finish=x.choices[0].finish_reason,usage=x.usage.model_dump())
-    except APIConnectionError as e:print('SERVER_LOST',i['item_id'],k,e,flush=True);return
+    except (APIConnectionError,InternalServerError) as e:print('SERVER_LOST',i['item_id'],k,e,flush=True);return
     except Exception as e:r|=dict(status='error',answer=None,error=str(e)[:1500])
     r['seconds']=time.time()-s;p.write_text(json.dumps(r,ensure_ascii=False))
     print(i['item_id'],k,r['status'],r['answer'],round(r['seconds'],1),(r.get('usage')or{}).get('prompt_tokens'),(r.get('usage')or{}).get('completion_tokens'),(r.get('error')or'')[:200],flush=True)
