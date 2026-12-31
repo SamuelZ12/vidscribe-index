@@ -4,7 +4,7 @@ Written December 31, 2026, after smoke tests of the server and before scoring an
 
 **Question.** How close do open models that run on one H100 get to Codex CLI with `gpt-6.2-sol` on the 144 questions of Video-Index v1.1?
 
-**Models.** Qwen4-35B-A3B (FP8), Muse Glimmer 1.5 30B (BF16) and WeMM-Video-35B-A3B (FP8, with sound). A model that will not run after reasonable fixes is reported as not run.
+**Models.** Qwen4-35B-A3B (FP8), Muse Glimmer 1.5 30B (Meta's BF16 weights, converted to FP8 by vLLM at load, because BF16 left no room for video) and WeMM-Video-35B-A3B (FP8, with sound). A model that will not run after reasonable fixes is reported as not run.
 
 **Pictures.** Every model gets the same file per question: at most 256 evenly spaced frames, at most 2 per second, at most 117,440,512 pixels in total and 1280x720 per frame. Each model's own processor may shrink them further. Only WeMM gets the soundtrack.
 
