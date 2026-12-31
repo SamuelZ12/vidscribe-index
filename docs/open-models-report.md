@@ -15,7 +15,7 @@ Accuracy in percent, three attempts per question, with 95% intervals over questi
 | Muse Glimmer 1.5 30B | video | 16.2 [11.3, 21.5] | 18.2 | 14.5 | 15/432 | 84.3 |
 | Muse Glimmer 1.5 30B | transcript | 19.7 [14.1, 25.7] | 24.2 | 15.8 | 16/432 | 86.0 |
 | WeMM-Video-35B-A3B | video | 10.6 [6.7, 15.0] | 13.6 | 8.1 | 3/432 | 31.3 |
-| WeMM-Video-35B-A3B | transcript | 13.4 [9.0, 18.1] | 17.7 | 9.8 | 7/432 | 34.8 |
+| WeMM-Video-35B-A3B | transcript | 13.4 [9.0, 18.1] | 17.7 | 9.8 | 4/432 | 35.4 |
 | Codex, gpt-6.2-sol | stock | 37.7 [30.8, 44.7] | 31.3 | 43.2 | 0/432 | 26.7 |
 | Codex, gpt-6.2-sol | ffmpeg-transcript | 35.2 [28.2, 42.4] | 32.8 | 37.2 | 0/432 | 23.4 |
 
