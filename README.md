@@ -17,6 +17,7 @@ The prompts for each setup are in [`arms.py`](arms.py) and [`pilot.py`](pilot.py
 - [Full run](docs/full-report.md): all 144 questions of [Video-Index v1.1](https://github.com/Espere-1119-Song/Video-Index), three attempts per setup, 2,160 sessions. Summary numbers are in [`docs/full-summary.json`](docs/full-summary.json).
 - [Long talks](docs/ffmpeg-arms-report.md): 108 free-text questions on 12 long YouTube videos, graded blind. The questions are in [`long-questions/`](long-questions/).
 - [Gemini 3.8 Flash agentic vs. Codex with vidscribe and ffmpeg](docs/gemini-agentic.md): the same 108 long-video questions, with [both answers and grades for each question](docs/gemini-agentic-results.csv).
+- [Open models](docs/open-models-report.md): Qwen4, Muse Glimmer and WeMM-Video on one H100, on the same 144 Video-Index questions, with and without vidscribe's transcript.
 - [Baseline](docs/baseline-report.md) and [pilot](docs/pilot-report.md): the earlier runs on the first 100 questions.
 
 The Codex answer runs used Codex CLI 0.169.0 with `gpt-6.2-sol` at medium effort, on a ChatGPT subscription. Dollars are computed from each request's token counts at API list prices ([`results.py`](results.py)).

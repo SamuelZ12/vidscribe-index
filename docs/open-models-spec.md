@@ -1,6 +1,6 @@
 # Open models on Video-Index: rules
 
-Written December 31, 2026, after smoke tests of the server and before scoring any answer.
+Written December 31, 2026, after smoke tests of the server and before scoring any answer. Changes made later are listed in the [report](open-models-report.md).
 
 **Question.** How close do open models that run on one H100 get to Codex CLI with `gpt-6.2-sol` on the 144 questions of Video-Index v1.1?
 
