@@ -1,6 +1,6 @@
 # Open models on Video-Index v1.1
 
-Three open models that fit on one 80 GB H100 scored far below Codex CLI with `gpt-6.2-sol` on the 144 questions, and below random guessing. Adding vidscribe's transcript raised Qwen4's score. The gains for the other two models are not clear of zero.
+Three open models that fit on one 80 GB H100 scored far below Codex CLI with `gpt-6.2-sol` on the 144 questions. With frames alone, all three also scored below random guessing. Adding vidscribe's transcript raised Qwen4's score. The gains for the other two models are not clear of zero.
 
 Run December 31, 2026. The [rules](open-models-spec.md) were fixed before any answer was scored.
 
@@ -30,11 +30,13 @@ Chance: 24.8%
 | WeMM-Video-35B-A3B video minus Codex stock | -27.1 [-34.3, -20.1] | -17.7 [-27.3, -8.1] |
 | WeMM-Video-35B-A3B transcript minus video | 2.8 [-0.5, 6.2] | 4.0 [-1.0, 10.1] |
 
-`video` gives the model the frames and the question. `transcript` adds vidscribe's timestamped transcript. The Codex rows are the saved runs from the [full report](full-report.md), rescored by the same script. Median seconds for the open models covers the request only, with four questions running at once (eight for Muse).
+`video` gives the model the frames and the question. `transcript` adds vidscribe's timestamped transcript. The Codex rows are the saved runs from the [full report](full-report.md), rescored by the same script. Median seconds for the open models covers the request only, with four questions running at once (eight for Muse). No row includes the time to make the transcript.
 
 ## Why scores fall below chance
 
-Video-Index v1.1 was [built by removing questions](https://huggingface.co/datasets/Video-Index/Video-Index-v1-1) that leading agents all answered correctly. That leaves many questions where a wrong option looks right. Codex shows the same pattern when it cannot see the video: with only a transcript it scored 9.0% on the 78 silent videos. On 78 of the 144 questions, Qwen4 and Muse most often chose the same wrong option. So a score below chance here does not mean a model does worse than guessing on ordinary video questions.
+With the transcript, Muse is not clearly below chance (-5.1 points [-11.0, 1.1]), and on questions with audio Qwen4 and Muse score about at chance.
+
+Video-Index v1.1 was [built by removing questions](https://huggingface.co/datasets/Video-Index/Video-Index-v1-1) that leading agents all answered correctly. That leaves many questions where a wrong option looks right. Codex shows the same pattern when it cannot see the video: with only a transcript it scored 9.0% on the 78 silent videos. With frames alone, Qwen4 and Muse shared the same clear most common wrong answer on 71 of the 144 questions. So a score below chance here does not mean a model does worse than guessing on ordinary video questions.
 
 ## Limits
 
@@ -49,6 +51,8 @@ Video-Index v1.1 was [built by removing questions](https://huggingface.co/datase
 - Muse and WeMM server settings were adjusted until they ran. No prompt, picture, sampling setting or scoring rule changed.
 - WeMM's first full run crashed when its audio encoder ran out of GPU memory. Unanswered questions were rerun with more memory left free. Answers from before the crashes were kept.
 - That rerun also lowered WeMM's input limit, which rejected the longest transcript question (`VideoOdyssey_1535`) in all three attempts. It was rerun with a higher limit. The Qwen4 and Muse scores were already known at that point.
+- For Qwen4 and Muse, a client bug discarded the text of the 39 replies that had no final answer. Their run times fit hitting the output cap, and they count as wrong, but the text can no longer be checked.
+- The scorer at first accepted a letter found in a cut-off reply. It was corrected to match the rules, which turned one WeMM answer from right to wrong.
 - A reply that gives only the letter counts as an answer. The scorer did this from the start, and the rules did not say so.
 
 ## Setup

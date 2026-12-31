@@ -11,7 +11,7 @@ items=json.loads((ROOT/o.items).read_text());random.Random(20261121).shuffle(ite
 if o.limit:items=items[:o.limit]
 def parse(t,n):
     t=(t or '').split('</think>')[-1]
-    m=re.findall(r'(?i)answer\s*(?:is)?\s*[:\-]?\s*\**\(?([A-Z])\b',t) or re.findall(r'^\W*([A-Z])\b(?:\W|$)',t.strip())
+    m=re.findall(r'(?i)answer\s*(?:is)?\s*[:\-]?\s*\**\s*\(?([A-Z])\b',t) or re.findall(r'^\W*([A-Z])\b(?:\W|$)',t.strip())
     x=m[-1].upper() if m else None
     return x if x and x in L[:n] else None
 def one(job):
