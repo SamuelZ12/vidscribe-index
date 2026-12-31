@@ -13,7 +13,7 @@ def parse(t,n):
     t=(t or '').split('</think>')[-1]
     m=re.findall(r'(?i)answer\s*(?:is)?\s*[:\-]?\s*\**\(?([A-Z])\b',t) or re.findall(r'^\W*([A-Z])\b(?:\W|$)',t.strip())
     x=m[-1].upper() if m else None
-    return x if x in L[:n] else None
+    return x if x and x in L[:n] else None
 def one(job):
     i,k=job;p=out/f"{i['item_id'].replace('/','_')}.{k}.json"
     if p.exists():return
@@ -28,7 +28,7 @@ def one(job):
     s=time.time();r=dict(item_id=i['item_id'],attempt=k,model=o.model,set=o.set)
     try:
         x=c.chat.completions.create(model=o.model,messages=msg,seed=k,**{**extra})
-        t=x.choices[0].message.content;an=parse(t,len(i['options']))
+        t=x.choices[0].message.content;an=parse(t,len(i['options'])) if x.choices[0].finish_reason=='stop' else None
         r|=dict(status='ok' if an else 'no_answer',answer=an,text=t,finish=x.choices[0].finish_reason,usage=x.usage.model_dump())
     except (APIConnectionError,InternalServerError) as e:print('SERVER_LOST',i['item_id'],k,e,flush=True);return
     except Exception as e:r|=dict(status='error',answer=None,error=str(e)[:1500])

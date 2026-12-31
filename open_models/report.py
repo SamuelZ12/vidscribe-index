@@ -26,6 +26,11 @@ def load(paths):
     return records
 
 
+def usable(record):
+    # Cut-off replies count as wrong, even if a letter appears in them.
+    return record['status'] == 'ok' and record.get('finish', 'stop') == 'stop'
+
+
 def main():
     data = {r['item_id']: r for r in rows()}
     dev = set(json.loads((Path(__file__).resolve().parents[1] / 'split.json').read_text())['dev'])
@@ -38,13 +43,13 @@ def main():
     for setup, (old, count) in SAVED.items():
         raw['codex', setup] = {i: load([CODEX / (old if i in dev and k <= count else f"full-{'dev' if i in dev else 'holdout'}-{setup}") / f'{i}.{k}.json'
                                         for k in (1, 2, 3)]) for i in data}
-    score = {s: {i: mean(r['status'] == 'ok' and r['answer'] == data[i]['answer'] for r in rs) for i, rs in v.items()} for s, v in raw.items()}
+    score = {s: {i: mean(usable(r) and r['answer'] == data[i]['answer'] for r in rs) for i, rs in v.items()} for s, v in raw.items()}
     audio = [i for i in data if data[i]['audio']]
     silent = [i for i in data if not data[i]['audio']]
     print('| Model | Setup | All 144 | With audio (%d) | Silent (%d) | No usable answer | Median s |\n|---|---|---:|---:|---:|---:|---:|' % (len(audio), len(silent)))
     for s, points in score.items():
         records = [r for rs in raw[s].values() for r in rs]
-        bad = sum(r['status'] != 'ok' for r in records)
+        bad = sum(not usable(r) for r in records)
         print(f"| {MODELS.get(s[0], 'Codex, gpt-6.2-sol')} | {s[1]} | {interval([points[i] for i in data])} | {100 * mean(points[i] for i in audio):.1f} | "
               f"{100 * mean(points[i] for i in silent):.1f} | {bad}/{len(records)} | {median(r['seconds'] for r in records):.1f} |")
     print(f"\nChance: {100 * mean(r['chance'] for r in data.values()):.1f}%\n\n| Difference | All, points | With audio, points |\n|---|---:|---:|")
